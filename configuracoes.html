@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Configurações - GuardIA</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #f2f3f7;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px 0;
+  }
+
+  .container {
+    width: 420px;
+    max-width: 100%;
+    background: #fff;
+    border-radius: 25px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    overflow: hidden;
+    padding: 20px;
+    position: relative;
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+    margin-bottom: 20px;
+  }
+  
+  .header img {
+    height: 60px;
+    width: 60px;
+    object-fit: contain;
+  }
+  
+  .header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #cc65b6;
+    margin: 0;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: -70%;
+    width: 70%;
+    max-width: 280px;
+    height: 100%;
+    background: #fff;
+    box-shadow: 4px 0 15px rgba(0,0,0,0.25);
+    padding: 25px 15px;
+    transition: 0.3s;
+    z-index: 2000;
+    border-top-right-radius: 25px;
+    border-bottom-right-radius: 25px;
+    overflow-y: auto;
+  }
+  
+  .sidebar.active { left: 0; }
+  
+  .sidebar-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+  }
+  
+  .sidebar-header img {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .sidebar-header h2 {
+    font-size: 18px;
+    color: #cc65b6;
+    margin: 0;
+  }
+  
+  .sidebar ul { 
+    list-style: none; 
+    padding: 0; 
+  }
+  
+  .sidebar ul li { 
+    padding: 12px 10px; 
+    border-bottom: 1px solid #f5f5f5; 
+    transition: 0.2s; 
+  }
+  
+  .sidebar ul li a {
+    color: #555;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 500;
+    transition: 0.2s;
+  }
+  
+  .sidebar ul li a i {
+    width: 20px;
+    color: #e91e63;
+  }
+  
+  .sidebar ul li:hover { 
+    background: #fce4ec; 
+    border-radius: 8px;
+  }
+  
+  .sidebar ul li:hover a { 
+    color: #d752ba; 
+  }
+
+  .overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.3);
+    display: none;
+    z-index: 1000;
+  }
+
+  h2 { 
+    margin: 0 0 20px 0; 
+    color: #444; 
+    font-size: 20px; 
+    text-align: center; 
+    font-weight: 600; 
+  }
+
+  .section { 
+    margin-bottom: 25px; 
+    padding: 15px;
+    background: #fafafa;
+    border-radius: 15px;
+  }
+  
+  .section h3 { 
+    margin-bottom: 15px; 
+    font-size: 16px; 
+    color: #d64cb8; 
+    font-weight: 600; 
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .section h3 i {
+    font-size: 18px;
+  }
+
+  .btn {
+    padding: 14px;
+    border-radius: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    color: #fff;
+    background: linear-gradient(135deg, #e91e63, #d81b60);
+    box-shadow: 0 4px 12px rgba(233, 30, 99, 0.25);
+    font-size: 14px;
+    transition: all 0.25s;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    margin-top: 15px;
+  }
+  
+  .btn:hover { 
+    transform: translateY(-2px); 
+    box-shadow: 0 6px 14px rgba(233, 30, 99, 0.35); 
+  }
+  
+  .btn-secondary {
+    background: linear-gradient(135deg, #f8bbd0, #f48fb1);
+  }
+  
+  .btn-danger {
+    background: linear-gradient(135deg, #ff5252, #ff1744);
+  }
+
+  input, select, textarea {
+    width: 100%;
+    border-radius: 12px;
+    border: 1px solid #e0e0e0;
+    padding: 12px;
+    margin-top: 8px;
+    background: #fff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    color: #333;
+  }
+
+  label { 
+    font-weight: 500; 
+    font-size: 14px; 
+    margin-top: 15px; 
+    display: block; 
+    color: #555;
+  }
+
+  .toggle-group { 
+    display: flex; 
+    align-items: center; 
+    gap: 12px; 
+    margin-top: 15px;
+    padding: 10px;
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid #eee;
+  }
+  
+  .toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 24px;
+  }
+  
+  .toggle-switch input { 
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+  
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 24px;
+  }
+  
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+  }
+  
+  input:checked + .slider {
+    background-color: #e91e63;
+  }
+  
+  input:checked + .slider:before {
+    transform: translateX(26px);
+  }
+  
+  .toggle-label {
+    flex: 1;
+    font-weight: 500;
+    color: #333;
+  }
+  
+  .help-text {
+    font-size: 13px; 
+    color: #666; 
+    margin-top: 8px;
+    line-height: 1.4;
+  }
+  
+  .slider-value {
+    font-size: 14px;
+    color: #e91e63;
+    font-weight: 600;
+    margin-left: 10px;
+  }
+  
+  .range-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  
+  .range-container input[type="range"] {
+    flex: 1;
+    margin-top: 0;
+  }
+</style>
+</head>
+<body>
+
+<div class="overlay" id="overlay" onclick="closeMenu()"></div>
+
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <img src="assets/logofavicon.png.png" alt="Logo GuardIA"> 
+    <h2>GuardIA</h2>
+  </div>
+  <ul>
+    <li><a href="guardia.html"><i class="fas fa-home"></i> Painel</a></li>
+    <li><a href="configuracoes.html" class="active"><i class="fas fa-cog"></i> Configurações</a></li>
+    <li><a href="forum.html"><i class="fas fa-comments"></i> Fórum</a></li>
+    <li><a href="noticias.html"><i class="fas fa-newspaper"></i> Notícias</a></li>
+    <li><a href="educacao.html"><i class="fas fa-graduation-cap"></i> Educação</a></li>
+    <li><a href="cadastro.html"><i class="fas fa-user-plus"></i> Cadastro</a></li>
+    <li><a href="historico.html"><i class="fas fa-route"></i> Histórico</a></li>
+    <li><a href="protecao_crianca.html"><i class="fas fa-child"></i> Proteção Infantil</a></li>
+  </ul>
+</div>
+
+<div class="container">
+  <!-- Header -->
+  <div class="header" onclick="toggleMenu()">
+    <img src="assets/logofavicon.png.png" alt="Logo GuardIA"> 
+    <h1>GuardIA</h1>
+  </div>
+
+  <h2><i class="fas fa-cog"></i> Configurações</h2>
+
+  <!-- Controle de Zoom -->
+  <div class="section">
+    <h3><i class="fas fa-search-plus"></i> Zoom do Mapa</h3>
+    <label>Nível de zoom: <span id="zoomValue" class="slider-value">13</span></label>
+    <div class="range-container">
+      <input type="range" id="zoomLevel" min="1" max="20" value="13" oninput="updateZoom(this.value)">
+      <span class="slider-value" id="zoomValue">13</span>
+    </div>
+    <p class="help-text">Ajuste o nível de zoom padrão do mapa para sua preferência de visualização.</p>
+  </div>
+
+  <!-- Check-in automático -->
+  <div class="section">
+    <h3><i class="fas fa-bell"></i> Check-in Automático</h3>
+    <div class="toggle-group">
+      <label class="toggle-switch">
+        <input type="checkbox" id="checkinToggle" onchange="toggleCheckin()">
+        <span class="slider"></span>
+      </label>
+      <span class="toggle-label">Ativar check-in automático</span>
+    </div>
+    
+    <div id="checkinSettings" style="display: none; margin-top: 15px;">
+      <label for="checkinTime">Horário do check-in:</label>
+      <input type="time" id="checkinTime" value="19:00">
+      
+      <label for="checkinDays">Dias da semana:</label>
+      <select id="checkinDays" multiple style="height: 100px;">
+        <option value="segunda" selected>Segunda-feira</option>
+        <option value="terca" selected>Terça-feira</option>
+        <option value="quarta" selected>Quarta-feira</option>
+        <option value="quinta" selected>Quinta-feira</option>
+        <option value="sexta" selected>Sexta-feira</option>
+        <option value="sabado">Sábado</option>
+        <option value="domingo">Domingo</option>
+      </select>
+      
+      <p class="help-text">Se você não confirmar o check-in dentro de 30 minutos, um alerta será enviado automaticamente para seus contatos de emergência.</p>
+    </div>
+  </div>
+
+  <!-- Proteção GuardIA ao redor -->
+  <div class="section">
+    <h3><i class="fas fa-users"></i> Proteção Comunitária</h3>
+    <div class="toggle-group">
+      <label class="toggle-switch">
+        <input type="checkbox" id="aroundToggle" onchange="toggleAround()">
+        <span class="slider"></span>
+      </label>
+      <span class="toggle-label">Ativar proteção comunitária</span>
+    </div>
+    <p class="help-text">Quando ativado, outras usuárias em um raio de 1km receberão uma notificação anônima se o botão de pânico for acionado, fortalecendo a rede de proteção.</p>
+  </div>
+
+  <!-- Configurações de Privacidade -->
+  <div class="section">
+    <h3><i class="fas fa-shield-alt"></i> Privacidade e Segurança</h3>
+    
+    <div class="toggle-group">
+      <label class="toggle-switch">
+        <input type="checkbox" id="locationToggle" checked>
+        <span class="slider"></span>
+      </label>
+      <span class="toggle-label">Compartilhar localização em tempo real</span>
+    </div>
+    
+    <div class="toggle-group">
+      <label class="toggle-switch">
+        <input type="checkbox" id="historyToggle" checked>
+        <span class="slider"></span>
+      </label>
+      <span class="toggle-label">Manter histórico de rotas</span>
+    </div>
+    
+    <button class="btn btn-secondary" onclick="openPDF()">
+      <i class="fas fa-file-pdf"></i> Políticas de Privacidade e LGPD
+    </button>
+  </div>
+
+  <!-- Gerenciamento de Conta -->
+  <div class="section">
+    <h3><i class="fas fa-user-cog"></i> Gerenciamento de Conta</h3>
+    
+    <button class="btn btn-secondary" onclick="exportData()">
+      <i class="fas fa-download"></i> Exportar Meus Dados
+    </button>
+    
+    <button class="btn btn-secondary" onclick="manageContacts()">
+      <i class="fas fa-address-book"></i> Gerenciar Contatos de Emergência
+    </button>
+    
+    <button class="btn btn-danger" onclick="logout()">
+      <i class="fas fa-sign-out-alt"></i> Sair da Conta
+    </button>
+  </div>
+</div>
+
+<script>
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('overlay');
+
+  function toggleMenu() {
+    sidebar.classList.toggle('active');
+    overlay.style.display = sidebar.classList.contains('active') ? 'block' : 'none';
+  }
+
+  function closeMenu() {
+    sidebar.classList.remove('active');
+    overlay.style.display = 'none';
+  }
+
+  // Zoom do mapa
+  function updateZoom(value){
+    document.getElementById('zoomValue').textContent = value;
+    // Aqui você pode conectar com o mapa real
+  }
+
+  // Check-in automático
+  function toggleCheckin(){
+    const checked = document.getElementById('checkinToggle').checked;
+    document.getElementById('checkinSettings').style.display = checked ? 'block' : 'none';
+  }
+
+  // Proteção GuardIA ao redor
+  function toggleAround(){
+    const checked = document.getElementById('aroundToggle').checked;
+    alert(checked ? 'Proteção comunitária ativada' : 'Proteção comunitária desativada');
+  }
+
+  // Abrir PDF
+  function openPDF(){
+    window.open('politicas_guardia.pdf', '_blank');
+  }
+
+  // Exportar dados
+  function exportData(){
+    alert('Preparando download dos seus dados...');
+  }
+
+  // Gerenciar contatos
+  function manageContacts(){
+    alert('Redirecionando para gerenciamento de contatos...');
+  }
+
+  // Logout
+  function logout(){
+    if(confirm('Tem certeza que deseja sair da sua conta?')) {
+      alert('Saindo da conta...');
+      window.location.href = 'login.html';
+    }
+  }
+
+  // Inicialização
+  document.addEventListener('DOMContentLoaded', function() {
+    // Verificar estado salvo das configurações
+    const checkinToggle = document.getElementById('checkinToggle');
+    const aroundToggle = document.getElementById('aroundToggle');
+    
+    // Simular configurações salvas
+    checkinToggle.checked = false;
+    aroundToggle.checked = true;
+  });
+</script>
+
+</body>
+</html>

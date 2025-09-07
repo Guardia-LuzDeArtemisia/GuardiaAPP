@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Educação - GuardIA</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #f2f3f7;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px 0;
+  }
+
+  .container {
+    width: 420px;
+    max-width: 100%;
+    background: #fff;
+    border-radius: 25px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    overflow: hidden;
+    padding: 20px;
+    position: relative;
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+    margin-bottom: 20px;
+  }
+  
+  .header img {
+    height: 60px;
+    width: 60px;
+    object-fit: contain;
+  }
+  
+  .header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #cc65b6;
+    margin: 0;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: -70%;
+    width: 70%;
+    max-width: 280px;
+    height: 100%;
+    background: #fff;
+    box-shadow: 4px 0 15px rgba(0,0,0,0.25);
+    padding: 25px 15px;
+    transition: 0.3s;
+    z-index: 2000;
+    border-top-right-radius: 25px;
+    border-bottom-right-radius: 25px;
+    overflow-y: auto;
+  }
+  
+  .sidebar.active { left: 0; }
+  
+  .sidebar-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+  }
+  
+  .sidebar-header img {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .sidebar-header h2 {
+    font-size: 18px;
+    color: #cc65b6;
+    margin: 0;
+  }
+  
+  .sidebar ul { 
+    list-style: none; 
+    padding: 0; 
+  }
+  
+  .sidebar ul li { 
+    padding: 12px 10px; 
+    border-bottom: 1px solid #f5f5f5; 
+    transition: 0.2s; 
+  }
+  
+  .sidebar ul li a {
+    color: #555;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 500;
+    transition: 0.2s;
+  }
+  
+  .sidebar ul li a i {
+    width: 20px;
+    color: #e91e63;
+  }
+  
+  .sidebar ul li:hover { 
+    background: #fce4ec; 
+    border-radius: 8px;
+  }
+  
+  .sidebar ul li:hover a { 
+    color: #e91e63; 
+  }
+
+  .overlay {
+    position: fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background: rgba(0,0,0,0.3);
+    display: none;
+    z-index: 1000;
+  }
+
+  h2 { 
+    margin: 0 0 20px 0; 
+    color: #444; 
+    font-size: 20px; 
+    text-align: center; 
+    font-weight: 600; 
+  }
+
+  .section { 
+    margin-bottom: 25px; 
+    padding: 15px;
+    background: #fafafa;
+    border-radius: 15px;
+  }
+  
+  .section h3 { 
+    margin-bottom: 15px; 
+    font-size: 16px; 
+    color: #e91e63; 
+    font-weight: 600; 
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .section h3 i {
+    font-size: 18px;
+  }
+
+  /* Filtros */
+  .filter-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+  }
+  
+  select {
+    width: 100%;
+    border-radius: 12px;
+    border: 1px solid #e0e0e0;
+    padding: 12px;
+    background: #fff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    color: #333;
+  }
+  
+  label {
+    font-weight: 500;
+    color: #555;
+    margin-bottom: 5px;
+    display: block;
+  }
+
+  /* Cards de educação */
+  .edu-card {
+    background: #fff;
+    border-left: 4px solid #e91e63;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+  }
+  
+  .edu-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(233, 30, 99, 0.15);
+  }
+  
+  .edu-card h4 { 
+    margin: 0 0 8px 0; 
+    font-size: 16px; 
+    color: #e91e63;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  
+  .edu-meta { 
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 12px; 
+    color: #888;
+  }
+  
+  .edu-card p { 
+    margin: 0; 
+    font-size: 14px; 
+    color: #555; 
+    line-height: 1.5;
+  }
+  
+  .edu-tag {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-top: 10px;
+  }
+  
+  .tag-financeira {
+    background: #e8f5e9;
+    color: #388e3c;
+  }
+  
+  .tag-saude {
+    background: #e3f2fd;
+    color: #1565c0;
+  }
+  
+  .tag-sexual {
+    background: #f3e5f5;
+    color: #7b1fa2;
+  }
+  
+  .tag-beleza {
+    background: #fff8e1;
+    color: #ff8f00;
+  }
+  
+  .tag-seguranca {
+    background: #ffebee;
+    color: #d32f2f;
+  }
+  
+  .empty-state {
+    text-align: center;
+    padding: 30px 20px;
+    color: #888;
+  }
+  
+  .empty-state i {
+    font-size: 40px;
+    margin-bottom: 10px;
+    color: #f8bbd0;
+  }
+  
+  .btn-read {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 8px 16px;
+    background: #e91e63;
+    color: white;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+  
+  .btn-read:hover {
+    background: #d81b60;
+    transform: translateY(-2px);
+  }
+</style>
+</head>
+<body>
+
+<div class="overlay" id="overlay" onclick="closeMenu()"></div>
+
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <img src="assets/logofavicon.png.png" alt="Logo GuardIA"> 
+    <h2>GuardIA</h2>
+  </div>
+  <ul>
+    <li><a href="painel.html"><i class="fas fa-home"></i> Painel</a></li>
+    <li><a href="configuracoes.html"><i class="fas fa-cog"></i> Configurações</a></li>
+    <li><a href="noticias.html"><i class="fas fa-newspaper"></i> Notícias</a></li>
+    <li><a href="educacao.html" class="active"><i class="fas fa-graduation-cap"></i> Educação</a></li>
+    <li><a href="cadastro.html"><i class="fas fa-user-plus"></i> Cadastro</a></li>
+    <li><a href="historico.html"><i class="fas fa-route"></i> Histórico de rotas</a></li>
+    <li><a href="protecao_crianca.html"><i class="fas fa-child"></i> Proteção Infantil</a></li>
+  </ul>
+</div>
+
+<div class="container">
+  <div class="header" onclick="toggleMenu()">
+    <img src="assets/logofavicon.png.png" alt="Logo GuardIA"> 
+    <h1>GuardIA</h1>
+  </div>
+
+  <h2><i class="fas fa-graduation-cap"></i> Educação</h2>
+
+  <!-- Filtros -->
+  <div class="section">
+    <h3><i class="fas fa-filter"></i> Filtrar Conteúdo</h3>
+    
+    <label for="categoria">Categoria</label>
+    <select id="categoria" onchange="filtrarConteudo()">
+      <option value="">Todas as categorias</option>
+      <option value="financeira">Educação Financeira</option>
+      <option value="saude">Saúde Feminina</option>
+      <option value="sexual">Educação Sexual</option>
+      <option value="beleza">Beleza e Autoestima</option>
+      <option value="seguranca">Segurança Pessoal</option>
+    </select>
+
+    <label for="dificuldade">Nível de Dificuldade</label>
+    <select id="dificuldade" onchange="filtrarConteudo()">
+      <option value="">Todos os níveis</option>
+      <option value="iniciante">Iniciante</option>
+      <option value="intermediario">Intermediário</option>
+      <option value="avancado">Avançado</option>
+    </select>
+  </div>
+
+  <!-- Conteúdo Educacional -->
+  <div class="section">
+    <h3><i class="fas fa-book-open"></i> Conteúdos Educativos</h3>
+    <div id="eduContainer"></div>
+  </div>
+</div>
+
+<script>
+const sidebar = document.getElementById('sidebar');
+const overlay = document.getElementById('overlay');
+
+function toggleMenu() {
+  sidebar.classList.toggle('active');
+  overlay.style.display = sidebar.classList.contains('active') ? 'block' : 'none';
+}
+
+function closeMenu() {
+  sidebar.classList.remove('active');
+  overlay.style.display = 'none';
+}
+
+// Conteúdos educativos
+const educacao = [
+  {
+    titulo: "Educação financeira para mulheres",
+    descricao: "Aprenda a organizar suas finanças, montar orçamento familiar e investir de forma segura, com dicas práticas de especialistas para aumentar a independência econômica feminina.",
+    data: "05/09/2025",
+    categoria: "financeira",
+    dificuldade: "iniciante",
+    icon: "fas fa-coins",
+    tag: "tag-financeira",
+    tagLabel: "Finanças"
+  },
+  {
+    titulo: "Saúde feminina e autocuidado",
+    descricao: "Informações essenciais sobre cuidados com a saúde física e mental da mulher, prevenção de doenças, check-ups regulares e hábitos saudáveis no dia a dia.",
+    data: "04/09/2025",
+    categoria: "saude",
+    dificuldade: "iniciante",
+    icon: "fas fa-heartbeat",
+    tag: "tag-saude",
+    tagLabel: "Saúde"
+  },
+  {
+    titulo: "Educação sexual e prevenção",
+    descricao: "Conteúdo educativo sobre sexualidade, métodos contraceptivos, prevenção de ISTs e direitos sexuais e reprodutivos das mulheres.",
+    data: "03/09/2025",
+    categoria: "sexual",
+    dificuldade: "intermediario",
+    icon: "fas fa-heart",
+    tag: "tag-sexual",
+    tagLabel: "Sexualidade"
+  },
+  {
+    titulo: "Cuidados com cabelos e autoestima",
+    descricao: "Orientações sobre cuidados capilares, hidratação, finalização e manutenção, promovendo autoestima e bem-estar através do autocuidado.",
+    data: "02/09/2025",
+    categoria: "beleza",
+    dificuldade: "iniciante",
+    icon: "fas fa-spa",
+    tag: "tag-beleza",
+    tagLabel: "Beleza"
+  },
+  {
+    titulo: "Primeiros socorros e segurança pessoal",
+    descricao: "Guia de como agir em casos de mal-estar ou pequenos acidentes, incluindo dicas de primeiros socorros e medidas de segurança pessoal para mulheres.",
+    data: "01/09/2025",
+    categoria: "seguranca",
+    dificuldade: "intermediario",
+    icon: "fas fa-first-aid",
+    tag: "tag-seguranca",
+    tagLabel: "Segurança"
+  },
+  {
+    titulo: "Defesa pessoal para mulheres",
+    descricao: "Técnicas básicas de autodefesa que toda mulher deveria conhecer. Aprenda a se proteger em situações de risco com métodos simples e eficazes.",
+    data: "30/08/2025",
+    categoria: "seguranca",
+    dificuldade: "intermediario",
+    icon: "fas fa-shield-alt",
+    tag: "tag-seguranca",
+    tagLabel: "Segurança"
+  }
+];
+
+function filtrarConteudo() {
+  const categoria = document.getElementById('categoria').value;
+  const dificuldade = document.getElementById('dificuldade').value;
+
+  const container = document.getElementById('eduContainer');
+  container.innerHTML = '';
+
+  const filtradas = educacao.filter(item => 
+    (categoria === "" || item.categoria === categoria) &&
+    (dificuldade === "" || item.dificuldade === dificuldade)
+  );
+
+  if(filtradas.length === 0){
+    container.innerHTML = `
+      <div class="empty-state">
+        <i class="fas fa-book"></i>
+        <p>Nenhum conteúdo encontrado</p>
+        <p style="font-size: 13px; margin-top: 10px;">Tente ajustar os filtros para ver mais resultados</p>
+      </div>
+    `;
+    return;
+  }
+
+  filtradas.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'edu-card';
+    card.innerHTML = `
+      <h4>${item.titulo}</h4>
+      <div class="edu-meta">
+        <span><i class="fas fa-calendar-alt"></i> ${item.data}</span>
+        <span><i class="fas fa-chart-line"></i> ${item.dificuldade.charAt(0).toUpperCase() + item.dificuldade.slice(1)}</span>
+        <span><i class="${item.icon}"></i></span>
+      </div>
+      <p>${item.descricao}</p>
+      <div class="edu-tag ${item.tag}">${item.tagLabel}</div>
+      <a href="#" class="btn-read">Ler conteúdo completo</a>
+    `;
+    container.appendChild(card);
+  });
+}
+
+// Inicializa mostrando todos os conteúdos
+filtrarConteudo();
+</script>
+</body>
+</html>

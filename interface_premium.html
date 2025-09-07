@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interface Premium - GuardIA</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #f2f3f7;
+    color: #333;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px 0;
+  }
+
+  .container {
+    width: 420px;
+    max-width: 100%;
+    background: #fff;
+    border-radius: 25px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    overflow: hidden;
+    padding: 20px;
+    position: relative;
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    cursor: pointer;
+  }
+  
+  .header img {
+    height: 60px;
+    width: 60px;
+    object-fit: contain;
+  }
+  
+  .header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #cc65b6;
+    margin: 0;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: -70%;
+    width: 70%;
+    max-width: 280px;
+    height: 100%;
+    background: #fff;
+    box-shadow: 4px 0 15px rgba(0,0,0,0.25);
+    padding: 25px 15px;
+    transition: 0.3s;
+    z-index: 2000;
+    border-top-right-radius: 25px;
+    border-bottom-right-radius: 25px;
+    overflow-y: auto;
+  }
+  
+  .sidebar.active { left: 0; }
+  
+  .sidebar-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+  }
+  
+  .sidebar-header img {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .sidebar-header h2 {
+    font-size: 18px;
+    color: #cc65b6;
+    margin: 0;
+  }
+  
+  .sidebar ul { 
+    list-style: none; 
+    padding: 0; 
+  }
+  
+  .sidebar ul li { 
+    padding: 12px 10px; 
+    border-bottom: 1px solid #f5f5f5; 
+    transition: 0.2s; 
+  }
+  
+  .sidebar ul li a {
+    color: #555;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 500;
+    transition: 0.2s;
+  }
+  
+  .sidebar ul li a i {
+    width: 20px;
+    color: #e91e63;
+  }
+  
+  .sidebar ul li:hover { 
+    background: #fce4ec; 
+    border-radius: 8px;
+  }
+  
+  .sidebar ul li:hover a { 
+    color: #e91e63; 
+  }
+
+  .overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.3);
+    display: none;
+    z-index: 1000;
+  }
+
+  h2 { 
+    margin: 0 0 20px 0; 
+    color: #444; 
+    font-size: 20px; 
+    text-align: center; 
+    font-weight: 600; 
+  }
+
+  .section { 
+    margin-bottom: 25px; 
+    padding: 15px;
+    background: #fafafa;
+    border-radius: 15px;
+  }
+  
+  .section h3 { 
+    margin-bottom: 15px; 
+    font-size: 16px; 
+    color: #cc65b6; 
+    font-weight: 600; 
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .section h3 i {
+    font-size: 18px;
+  }
+
+  .btn {
+    padding: 14px;
+    border-radius: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    color: #fff;
+    background: linear-gradient(135deg, #e91e63, #d81b60);
+    box-shadow: 0 4px 12px rgba(233, 30, 99, 0.25);
+    font-size: 14px;
+    transition: all 0.25s;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    margin-top: 15px;
+  }
+  
+  .btn:hover { 
+    transform: translateY(-2px); 
+    box-shadow: 0 6px 14px rgba(233, 30, 99, 0.35); 
+  }
+  
+  .btn-secondary {
+    background: linear-gradient(135deg, #f8bbd0, #f48fb1);
+  }
+  
+  .btn-premium {
+    background: linear-gradient(135deg, #ff6b00, #ff3d00);
+    animation: pulse 2s infinite;
+  }
+  
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(255, 107, 0, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(255, 107, 0, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 107, 0, 0); }
+  }
+
+  select, input {
+    width: 100%;
+    border-radius: 12px;
+    border: 1px solid #e0e0e0;
+    padding: 12px;
+    margin-top: 8px;
+    background: #fff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    color: #333;
+  }
+  
+  label { 
+    font-weight: 500; 
+    font-size: 14px; 
+    margin-top: 15px; 
+    display: block; 
+    color: #555;
+  }
+
+  .price-card {
+    background: linear-gradient(135deg, #fff, #fce4ec);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    border: 2px solid #e91e63;
+  }
+  
+  .price-amount {
+    font-size: 28px;
+    font-weight: 700;
+    color: #e91e63;
+    margin: 10px 0;
+  }
+  
+  .price-installments {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 15px;
+  }
+  
+  .benefits-list {
+    list-style: none;
+    padding: 0;
+    margin: 15px 0;
+  }
+  
+  .benefits-list li {
+    padding: 8px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: #555;
+  }
+  
+  .benefits-list li i {
+    color: #4caf50;
+    font-size: 16px;
+  }
+  
+  .color-preview {
+    height: 40px;
+    border-radius: 10px;
+    margin-top: 10px;
+    border: 1px solid #eee;
+  }
+  
+  .theme-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  
+  .theme-option:hover {
+    border-color: #e91e63;
+    background: #fce4ec;
+  }
+  
+  .theme-option.active {
+    border-color: #e91e63;
+    background: #fce4ec;
+  }
+  
+  .theme-preview {
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+  }
+  
+  .payment-methods {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+  }
+  
+  .payment-method {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  
+  .payment-method:hover {
+    border-color: #e91e63;
+  }
+  
+  .payment-method.active {
+    border-color: #e91e63;
+    background: #fce4ec;
+  }
+  
+  .payment-method i {
+    font-size: 24px;
+    margin-bottom: 5px;
+    display: block;
+  }
+</style>
+</head>
+<body>
+
+<div class="overlay" id="overlay" onclick="closeMenu()"></div>
+
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <img src="assets/logofavicon.png.png" alt="Logo GuardIA"> 
+    <h2>GuardIA</h2>
+  </div>
+  <ul>
+    <li><a href="index.html"><i class="fas fa-home"></i> Painel</a></li>
+    <li><a href="configuracoes.html"><i class="fas fa-cog"></i> Configurações</a></li>
+    <li><a href="forum.html"><i class="fas fa-comments"></i> Fórum</a></li>
+    <li><a href="noticias.html"><i class="fas fa-newspaper"></i> Notícias</a></li>
+    <li><a href="educacao.html"><i class="fas fa-graduation-cap"></i> Educação</a></li>
+    <li><a href="cadastro.html"><i class="fas fa-user-plus"></i> Cadastro</a></li>
+    <li><a href="historico.html"><i class="fas fa-route"></i> Histórico</a></li>
+    <li><a href="interface_premium.html" class="active"><i class="fas fa-crown"></i> Premium</a></li>
+  </ul>
+</div>
+
+<div class="container">
+  <div class="header" onclick="toggleMenu()">
+    <img src="assets/logofavicon.png.png" alt="Logo GuardIA">
+    <h1>GuardIA</h1>
+  </div>
+
+  <h2><i class="fas fa-crown"></i> Interface Premium</h2>
+
+  <!-- Card de Preço -->
+  <div class="price-card">
+    <h3>Personalização Premium</h3>
+    <div class="price-amount">R$ 29,90</div>
+    <div class="price-installments">ou 12x de R$ 2,99</div>
+    
+    <ul class="benefits-list">
+      <li><i class="fas fa-check-circle"></i> Temas exclusivos</li>
+      <li><i class="fas fa-check-circle"></i> Cores personalizáveis</li>
+      <li><i class="fas fa-check-circle"></i> Fontes exclusivas</li>
+      <li><i class="fas fa-check-circle"></i> Ícones premium</li>
+      <li><i class="fas fa-check-circle"></i> Sem anúncios</li>
+    </ul>
+  </div>
+
+  <!-- Seleção de Tema -->
+  <div class="section">
+    <h3><i class="fas fa-paint-brush"></i> Escolha o Tema</h3>
+    
+    <div class="theme-option" onclick="selectTheme('default')">
+      <div class="theme-preview" style="background: linear-gradient(135deg, #e91e63, #d81b60);"></div>
+      <span>Padrão GuardIA</span>
+    </div>
+    
+    <div class="theme-option" onclick="selectTheme('dark')">
+      <div class="theme-preview" style="background: linear-gradient(135deg, #2c3e50, #34495e);"></div>
+      <span>Modo Escuro</span>
+    </div>
+    
+    <div class="theme-option" onclick="selectTheme('light')">
+      <div class="theme-preview" style="background: linear-gradient(135deg, #ecf0f1, #bdc3c7);"></div>
+      <span>Modo Claro</span>
+    </div>
+    
+    <div class="theme-option" onclick="selectTheme('pink')">
+      <div class="theme-preview" style="background: linear-gradient(135deg, #f48fb1, #e91e63);"></div>
+      <span>Rosa Vibrante</span>
+    </div>
+    
+    <div class="theme-option" onclick="selectTheme('purple')">
+      <div class="theme-preview" style="background: linear-gradient(135deg, #9c27b0, #673ab7);"></div>
+      <span>Roxo Elegante</span>
+    </div>
+    
+    <div class="theme-option" onclick="selectTheme('gradient')">
+      <div class="theme-preview" style="background: linear-gradient(135deg, #ff6b6b, #4ecdc4);"></div>
+      <span>Gradiente Colorido</span>
+    </div>
+  </div>
+
+  <!-- Personalização de Cores -->
+  <div class="section">
+    <h3><i class="fas fa-palette"></i> Personalização de Cores</h3>
+    
+    <label>Cor Principal</label>
+    <input type="color" id="primaryColor" value="#e91e63">
+    <div class="color-preview" id="primaryPreview" style="background: #e91e63;"></div>
+    
+    <label>Cor de Fundo</label>
+    <input type="color" id="backgroundColor" value="#ffffff">
+    <div class="color-preview" id="backgroundPreview" style="background: #ffffff; border: 1px solid #eee;"></div>
+    
+    <label>Cor do Texto</label>
+    <input type="color" id="textColor" value="#333333">
+    <div class="color-preview" id="textPreview" style="background: #333333;"></div>
+  </div>
+
+  <!-- Método de Pagamento -->
+  <div class="section">
+    <h3><i class="fas fa-credit-card"></i> Método de Pagamento</h3>
+    
+    <div class="payment-methods">
+      <div class="payment-method" onclick="selectPayment('pix')">
+        <i class="fas fa-qrcode"></i>
+        <span>PIX</span>
+      </div>
+      
+      <div class="payment-method" onclick="selectPayment('credit')">
+        <i class="fas fa-credit-card"></i>
+        <span>Cartão</span>
+      </div>
+      
+      <div class="payment-method" onclick="selectPayment('boleto')">
+        <i class="fas fa-barcode"></i>
+        <span>Boleto</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ações -->
+  <button class="btn btn-premium" onclick="comprarPremium()">
+    <i class="fas fa-crown"></i> Ativar Premium
+  </button>
+  
+  <button class="btn btn-secondary" onclick="aplicarPersonalizacao()">
+    <i class="fas fa-paint-roller"></i> Pré-visualizar
+  </button>
+</div>
+
+<script>
+const sidebar = document.getElementById('sidebar');
+const overlay = document.getElementById('overlay');
+let selectedTheme = 'default';
+let selectedPayment = 'pix';
+
+function toggleMenu() {
+  sidebar.classList.toggle('active');
+  overlay.style.display = sidebar.classList.contains('active') ? 'block' : 'none';
+}
+
+function closeMenu() {
+  sidebar.classList.remove('active');
+  overlay.style.display = 'none';
+}
+
+function selectTheme(theme) {
+  selectedTheme = theme;
+  
+  // Remover classe active de todos os temas
+  document.querySelectorAll('.theme-option').forEach(option => {
+    option.classList.remove('active');
+  });
+  
+  // Adicionar classe active ao tema selecionado
+  event.currentTarget.classList.add('active');
+}
+
+function selectPayment(method) {
+  selectedPayment = method;
+  
+  // Remover classe active de todos os métodos
+  document.querySelectorAll('.payment-method').forEach(method => {
+    method.classList.remove('active');
+  });
+  
+  // Adicionar classe active ao método selecionado
+  event.currentTarget.classList.add('active');
+}
+
+function aplicarPersonalizacao() {
+  const primaryColor = document.getElementById('primaryColor').value;
+  const backgroundColor = document.getElementById('backgroundColor').value;
+  const textColor = document.getElementById('textColor').value;
+  
+  // Atualizar visualização das cores
+  document.getElementById('primaryPreview').style.background = primaryColor;
+  document.getElementById('backgroundPreview').style.background = backgroundColor;
+  document.getElementById('textPreview').style.background = textColor;
+  
+  // Aplicar tema selecionado
+  aplicarTema(selectedTheme, primaryColor, backgroundColor, textColor);
+  
+  alert('Personalização pré-visualizada! Para aplicar permanentemente, ative o plano Premium.');
+}
+
+function aplicarTema(tema, primary, background, text) {
+  // Reset para padrão primeiro
+  document.body.style.background = '#f2f3f7';
+  document.body.style.color = '#333';
+  
+  switch(tema) {
+    case 'dark':
+      document.body.style.background = '#1a1a1a';
+      document.body.style.color = '#fff';
+      break;
+    case 'light':
+      document.body.style.background = '#ffffff';
+      document.body.style.color = '#333';
+      break;
+    case 'pink':
+      document.body.style.background = '#fce4ec';
+      document.body.style.color = '#880e4f';
+      break;
+    case 'purple':
+      document.body.style.background = '#f3e5f5';
+      document.body.style.color = '#4a148c';
+      break;
+    case 'gradient':
+      document.body.style.background = 'linear-gradient(135deg, #ff6b6b, #4ecdc4)';
+      document.body.style.color = '#fff';
+      break;
+    default:
+      // Usar cores personalizadas
+      document.body.style.background = background;
+      document.body.style.color = text;
+      
+      // Aplicar cor primária aos botões
+      document.querySelectorAll('.btn').forEach(btn => {
+        if (!btn.classList.contains('btn-premium')) {
+          btn.style.background = primary;
+        }
+      });
+  }
+}
+
+function comprarPremium() {
+  alert(`Redirecionando para pagamento via ${selectedPayment.toUpperCase()}...\n\nValor: R$ 29,90\n\nApós a confirmação do pagamento, suas personalizações serão ativadas permanentemente.`);
+  
+  // Simular processamento
+  setTimeout(() => {
+    alert('🎉 Parabéns! Seu plano Premium foi ativado!\n\nAgora você pode personalizar completamente sua interface GuardIA.');
+  }, 2000);
+}
+
+// Inicialização
+document.addEventListener('DOMContentLoaded', function() {
+  // Selecionar primeiro tema e método de pagamento por padrão
+  document.querySelector('.theme-option').classList.add('active');
+  document.querySelector('.payment-method').classList.add('active');
+  
+  // Atualizar visualização das cores quando alteradas
+  document.getElementById('primaryColor').addEventListener('input', function() {
+    document.getElementById('primaryPreview').style.background = this.value;
+  });
+  
+  document.getElementById('backgroundColor').addEventListener('input', function() {
+    document.getElementById('backgroundPreview').style.background = this.value;
+  });
+  
+  document.getElementById('textColor').addEventListener('input', function() {
+    document.getElementById('textPreview').style.background = this.value;
+  });
+});
+</script>
+</body>
+</html>
